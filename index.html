@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSONDA · 돈 아깝지 않은 것만</title>
+<meta name="description" content="쏜다가 후기까지 따져 보고 고른 물건들">
+<meta property="og:title" content="SSONDA · 돈 아깝지 않은 것만">
+<meta property="og:description" content="쏜다가 후기까지 따져 보고 고른 물건들">
+<meta property="og:image" content="img/tote.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+  :root{
+    --paper:#f6f3ee; --ink:#1c1a17; --sub:#7a736a; --line:#e2ddd4; --tile:#ece7df;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+  header{padding:44px 0 30px;text-align:center;border-bottom:1px solid var(--line)}
+  .mark{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:38px;letter-spacing:.32em;margin:0 0 0 .32em;line-height:1}
+  .mark-sub{font-size:11px;letter-spacing:.42em;color:var(--sub);margin-top:10px;padding-left:.42em}
+  .motto{font-family:"Gowun Batang",serif;font-size:22px;margin:30px 0 6px;letter-spacing:-.2px}
+  .motto-sub{font-size:13px;color:var(--sub);margin:0}
+
+  nav{position:sticky;top:0;z-index:5;background:rgba(246,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .tabs{display:flex;justify-content:center;gap:4px;padding:12px 0;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;border:0;background:none;font:inherit;cursor:pointer;color:var(--sub);font-size:12px;letter-spacing:.18em;padding:6px 12px;border-bottom:1px solid transparent}
+  .tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+
+  .col{padding:40px 0 8px}
+  .col-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;gap:12px}
+  .col-name{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:500;font-style:italic;letter-spacing:.04em;margin:0}
+  .col-desc{font-size:12.5px;color:var(--sub)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 16px}
+  @media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  .item{display:block}
+  .ph{position:relative;aspect-ratio:4/5;background:var(--tile);overflow:hidden}
+  .ph img{position:absolute;left:10%;top:13%;width:80%;height:74%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s ease}
+  .ph.cover img{left:0;top:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+  .ph.cover .no,.ph.cover .new{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+  @media (hover:hover){.item:hover .ph img{transform:scale(1.04)}}
+  .no{position:absolute;top:10px;left:12px;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.06em;color:var(--sub)}
+  .new{position:absolute;top:12px;right:12px;font-size:9.5px;letter-spacing:.2em}
+  .meta{padding-top:12px}
+  .name{font-size:14px;font-weight:600;letter-spacing:-.2px}
+  .line{font-size:12.5px;color:var(--sub);margin-top:2px}
+  .buy{display:inline-block;margin-top:9px;font-size:11px;letter-spacing:.16em;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+  footer{margin:56px 0 0;padding:28px 0 44px;border-top:1px solid var(--line);text-align:center;font-size:11px;color:var(--sub);line-height:1.8}
+  footer .mark{font-size:16px;color:var(--ink);margin-bottom:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 class="mark">SSONDA</h1>
+    <div class="mark-sub">SELECT · 쏜다</div>
+    <p class="motto">돈 아깝지 않은 것만</p>
+    <p class="motto-sub">후기까지 따져 보고 고른 물건들</p>
+  </div>
+</header>
+
+<nav><div class="wrap"><div class="tabs" id="tabs"></div></div></nav>
+
+<main class="wrap" id="main"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">SSONDA</div>
+    이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+    가격과 할인은 수시로 바뀌니 링크에서 확인해 주세요. 제품 사진은 판매 페이지 이미지입니다.
+  </div>
+</footer>
+
+<script>
+/* ───────── 컬렉션 (보이는 순서) ───────── */
+const COLLECTIONS = [
+  {key:"living", name:"Living", ko:"집이 편해지는 것"},
+  {key:"care",   name:"Care",   ko:"옷과 집을 돌보는 것"},
+  {key:"style",  name:"Style",  ko:"명품 대신, 이걸로"},
+];
+
+/* ───────── 상품: no 는 영상·릴스에서 부르는 번호 (새 상품은 다음 번호, 바꾸지 않기) ─────────
+   date 가 최근 14일 안이면 NEW 표시 */
+const PRODUCTS = [
+  {no:1,  col:"living", name:"투명 틈새막이",       line:"소파·침대 밑을 깔끔하게",     img:"img/gap-cover.jpg",        url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22"},
+  {no:2,  col:"care",   name:"루노비전",            line:"화면 오래 보는 날의 습관",     img:"img/lunovision.jpg",       url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23"},
+  {no:3,  col:"care",   name:"원터치 밀대",          line:"쓰던 걸레를 그대로",          img:"img/mop.jpg",              url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26"},
+  {no:4,  col:"living", name:"릴와이어 수건걸이",     line:"당기면 나오고, 놓으면 감기는", img:"img/reel-towel.jpg",       url:"https://link.coupang.com/a/ip5pb9MWJg", date:"2026-11-05"},
+  {no:5,  col:"care",   name:"충전식 보풀제거기",     line:"아끼던 니트를 다시",          img:"img/lint-remover.jpg",     url:"https://link.coupang.com/a/iwY2jRNDc4", date:"2026-11-09"},
+  {no:6,  col:"care",   name:"핸디 스팀다리미",       line:"옷걸이에 건 채로 반듯하게",    img:"img/steam-iron.jpg",       url:"https://link.coupang.com/a/iBJisok2we", date:"2026-11-12"},
+  {no:7,  col:"living", name:"신발건조기",           line:"젖은 운동화를 하룻밤에",       img:"img/shoe-dryer.jpg",       url:"https://link.coupang.com/a/iPNPQdqnkW", date:"2026-11-20"},
+  {no:8,  col:"style",  name:"위스키 전용잔 2P",      line:"집에서도 바처럼",             img:"img/whisky-glass.jpg",     url:"https://link.coupang.com/a/iL4kCiSUi4", date:"2026-11-21"},
+  {no:9,  col:"style",  name:"데일리 목걸이",         line:"변색 걱정 없는 반짝임",        img:"img/necklace.jpg", cover:true,         url:"https://link.coupang.com/a/iUJyL4ruW4", date:"2026-11-24"},
+  {no:10, col:"living", name:"무선 센서등",           line:"어두운 현관을 알아서",         img:"img/sensor-light.jpg", cover:true,     url:"https://link.coupang.com/a/iXGzL5jm9I", date:"2026-11-25"},
+  {no:11, col:"living", name:"접이식 파티션 히터",     line:"내 자리만 따뜻하게",          img:"img/partition-heater.jpg", url:"https://link.coupang.com/a/iXGB3zuUVw", date:"2026-11-25"},
+  {no:12, col:"style",  name:"하드 캐리어",           line:"트렁크처럼 단단하게",          img:"img/carrier.jpg",          url:"https://link.coupang.com/a/i52q08UQgu", date:"2026-11-30"},
+  {no:13, col:"style",  name:"가죽 벨트",             line:"어디에나 어울리는 기본",        img:"img/gucci-belt.jpg",       url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01"},
+  {no:14, col:"style",  name:"레더 토트백",           line:"각 잡힌 가죽, 가벼운 가격",     img:"img/tote.jpg",             url:"https://link.coupang.com/a/i8OmdaqL7c", date:"2026-12-02"},
+  {no:15, col:"style",  name:"클래식 메탈 시계",       line:"큼직한 숫자, 군더더기 없이",    img:"img/watch.jpg",            url:"https://link.coupang.com/a/i9wJ9y1YUC", date:"2026-12-02"},
+  {no:16, col:"style",  name:"캐시미어 머플러",       line:"리본 상자째 오는 겨울 선물",    img:"img/muffler.jpg",          url:"https://link.coupang.com/a/jctHFsUen6", date:"2026-12-04"},
+];
+
+const tabsEl = document.getElementById('tabs');
+const main = document.getElementById('main');
+let current = 'all';
+
+const tabs = [{key:'all', name:'ALL'}, ...COLLECTIONS.map(c => ({key:c.key, name:c.name.toUpperCase()}))];
+tabs.forEach(t => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.textContent = t.name; b.setAttribute('aria-pressed', t.key === current);
+  b.onclick = () => { current = t.key; [...tabsEl.children].forEach(x => x.setAttribute('aria-pressed', x === b)); render(); };
+  tabsEl.appendChild(b);
+});
+
+const isNew = d => (Date.now() - new Date(d + 'T00:00:00+09:00')) < 14 * 864e5;
+const esc = s => s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const pad = n => String(n).padStart(2, '0');
+
+function render(){
+  main.innerHTML = COLLECTIONS.filter(c => current === 'all' || current === c.key).map(c => {
+    const items = PRODUCTS.filter(p => p.col === c.key).sort((a, b) => b.no - a.no);
+    if (!items.length) return '';
+    return `<section class="col">
+      <div class="col-head"><h2 class="col-name">${c.name}</h2><span class="col-desc">${esc(c.ko)}</span></div>
+      <div class="grid">${items.map(p => `
+        <a class="item" href="${p.url}" target="_blank" rel="sponsored noopener">
+          <div class="ph${p.cover ? ' cover' : ''}">
+            <span class="no">No.${pad(p.no)}</span>${isNew(p.date) ? '<span class="new">NEW</span>' : ''}
+            <img src="${p.img}" alt="${esc(p.name)}" loading="lazy">
+          </div>
+          <div class="meta">
+            <div class="name">${esc(p.name)}</div>
+            <div class="line">${esc(p.line)}</div>
+            <span class="buy">SHOP NOW</span>
+          </div>
+        </a>`).join('')}</div>
+    </section>`;
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>
