@@ -34,15 +34,17 @@
   .motto-sub{font-size:13px;color:var(--sub);margin:0}
 
   nav{position:sticky;top:0;z-index:5;background:rgba(246,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .tabs{display:flex;justify-content:center;gap:4px;padding:12px 0;overflow-x:auto;scrollbar-width:none}
+  .tabs{display:flex;justify-content:safe center;gap:0;padding:12px 0;overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:none;border:0;background:none;font:inherit;cursor:pointer;color:var(--sub);font-size:14px;letter-spacing:0;padding:6px 10px;border-bottom:1px solid transparent}
+  .tab{flex:none;border:0;background:none;font:inherit;cursor:pointer;color:var(--sub);font-size:14px;letter-spacing:0;padding:6px 9px;border-bottom:1px solid transparent}
   .tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 
   .col{padding:40px 0 8px}
   .col-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;gap:12px}
   .col-name{font-family:"Gowun Batang",serif;font-size:23px;font-weight:700;letter-spacing:-.2px;margin:0}
   .col-desc{font-size:12.5px;color:var(--sub)}
+  .sub{font-size:14px;font-weight:600;margin:0 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+  .grid + .sub{margin-top:32px}
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 16px}
   @media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 
@@ -89,44 +91,44 @@
 <script>
 /* ───────── 컬렉션 (보이는 순서) ───────── */
 const COLLECTIONS = [
-  {key:"gift", name:"선물", ko:"부담 없이 건네기 좋은 세트"},
-  {key:"warm", name:"겨울", ko:"몸도 방도 따뜻하게"},
-  {key:"home", name:"살림", ko:"집안일이 줄어드는 것"},
-  {key:"fashion", name:"패션", ko:"명품 대신, 이걸로"},
-  {key:"fun", name:"집콕", ko:"집에서 보내는 시간"},
+  {key:"gift", name:"선물", ko:"부담 없이 건네기 좋은 세트", subs:["먹는 선물", "손 관리 세트"]},
+  {key:"warm", name:"겨울", ko:"몸도 방도 따뜻하게", subs:["난방", "포근한 소품"]},
+  {key:"home", name:"살림", ko:"집안일이 줄어드는 것", subs:["옷·신발 관리", "청소·틈새", "현관·욕실"]},
+  {key:"fashion", name:"패션", ko:"명품 대신, 이걸로", subs:["가방", "시계·목걸이", "머플러·벨트"]},
+  {key:"fun", name:"집콕", ko:"집에서 보내는 시간", subs:["연말 장식", "놀이·홈바", "건강"]},
 ];
 
 /* ───────── 상품: no 는 영상·릴스에서 부르는 번호 (새 상품은 다음 번호, 바꾸지 않기) ─────────
    date 가 최근 14일 안이면 NEW 표시 */
 const PRODUCTS = [
-  {no:29, col:"gift", name:"티 선물세트", line:"색깔별로 골라 마시는", img:"img/tea-gift.jpg", url:"https://link.coupang.com/a/jKbmdXFCr6", date:"2026-12-24"},
-  {no:28, col:"gift", name:"핸드워시 2병 세트", line:"그대로 건네기 좋은", img:"img/handwash-set.jpg", url:"https://link.coupang.com/a/jKbls66cHQ", date:"2026-12-24"},
-  {no:27, col:"gift", name:"곱창김 4캔 세트", line:"어른들 선물에 무난한", img:"img/gim-gift.jpg", url:"https://link.coupang.com/a/jKbkGMKvEO", date:"2026-12-24"},
-  {no:25, col:"gift", name:"핸드크림 6종 세트", line:"작은 새해 선물로", img:"img/handcream-set.jpg", url:"https://link.coupang.com/a/jKbijGsT7Y", date:"2026-12-24"},
-  {no:1,  col:"home", name:"투명 틈새막이",       line:"소파·침대 밑을 깔끔하게",     img:"img/gap-cover.jpg",        url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22"},
-  {no:2,  col:"fun",   name:"루노비전",            line:"화면 오래 보는 날의 습관",     img:"img/lunovision.jpg",       url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23"},
-  {no:3,  col:"home",   name:"원터치 밀대",          line:"쓰던 걸레를 그대로",          img:"img/mop.jpg",              url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26"},
-  {no:4,  col:"home", name:"릴와이어 수건걸이",     line:"당기면 나오고, 놓으면 감기는", img:"img/reel-towel.jpg",       url:"https://link.coupang.com/a/ip5pb9MWJg", date:"2026-11-05"},
-  {no:5,  col:"home",   name:"충전식 보풀제거기",     line:"아끼던 니트를 다시",          img:"img/lint-remover.jpg",     url:"https://link.coupang.com/a/iwY2jRNDc4", date:"2026-11-09"},
-  {no:6,  col:"home",   name:"핸디 스팀다리미",       line:"옷걸이에 건 채로 반듯하게",    img:"img/steam-iron.jpg",       url:"https://link.coupang.com/a/iBJisok2we", date:"2026-11-12"},
-  {no:7,  col:"home", name:"신발건조기",           line:"젖은 운동화를 하룻밤에",       img:"img/shoe-dryer.jpg",       url:"https://link.coupang.com/a/iPNPQdqnkW", date:"2026-11-20"},
-  {no:8,  col:"fun",  name:"위스키 전용잔 2P",      line:"집에서도 바처럼",             img:"img/whisky-glass.jpg",     url:"https://link.coupang.com/a/iL4kCiSUi4", date:"2026-11-21"},
-  {no:9,  col:"fashion",  name:"데일리 목걸이",         line:"변색 걱정 없는 반짝임",        img:"img/necklace.jpg", cover:true,         url:"https://link.coupang.com/a/iUJyL4ruW4", date:"2026-11-24"},
-  {no:10, col:"home", name:"무선 센서등",           line:"어두운 현관을 알아서",         img:"img/sensor-light.jpg", cover:true,     url:"https://link.coupang.com/a/iXGzL5jm9I", date:"2026-11-25"},
-  {no:11, col:"warm", name:"접이식 파티션 히터",     line:"내 자리만 따뜻하게",          img:"img/partition-heater.jpg", url:"https://link.coupang.com/a/iXGB3zuUVw", date:"2026-11-25"},
-  {no:12, col:"fashion",  name:"하드 캐리어",           line:"트렁크처럼 단단하게",          img:"img/carrier.jpg",          url:"https://link.coupang.com/a/i52q08UQgu", date:"2026-11-30"},
-  {no:13, col:"fashion",  name:"가죽 벨트",             line:"어디에나 어울리는 기본",        img:"img/gucci-belt.jpg",       url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01"},
-  {no:14, col:"fashion",  name:"레더 토트백",           line:"각 잡힌 가죽, 가벼운 가격",     img:"img/tote.jpg",             url:"https://link.coupang.com/a/i8OmdaqL7c", date:"2026-12-02"},
-  {no:15, col:"fashion",  name:"클래식 메탈 시계",       line:"큼직한 숫자, 군더더기 없이",    img:"img/watch.jpg",            url:"https://link.coupang.com/a/i9wJ9y1YUC", date:"2026-12-02"},
-  {no:16, col:"fashion",  name:"캐시미어 머플러",       line:"리본 상자째 오는 겨울 선물",    img:"img/muffler.jpg", cover:true,          url:"https://link.coupang.com/a/jctHFsUen6", date:"2026-12-04"},
-  {no:17, col:"warm", name:"무드등 가습기",         line:"건조한 아침, 머리맡에 하나",    img:"img/humidifier.jpg",       url:"https://link.coupang.com/a/jmgYm1LKIm", date:"2026-12-12"},
-  {no:18, col:"warm", name:"밍크 극세사 담요",       line:"소파에 두면 손이 먼저 가는",    img:"img/blanket.jpg",          url:"https://link.coupang.com/a/jmgYyEU2Qm", date:"2026-12-12"},
-  {no:19, col:"warm",  name:"보온 머그 텀블러",       line:"커피가 오래 따뜻하게",         img:"img/tumbler.jpg",          url:"https://link.coupang.com/a/jmgYJx2BxI", date:"2026-12-12"},
-  {no:20, col:"fun", name:"미니트리 풀세트",        line:"트리 하나로 크리스마스",        img:"img/mini-tree.jpg",        url:"https://link.coupang.com/a/juwMORRaP6", date:"2026-12-15"},
-  {no:21, col:"fun", name:"할리갈리 보드게임",      line:"연말 모임, 폰 대신 종소리",     img:"img/halli-galli.jpg",      url:"https://link.coupang.com/a/juwIk4YJrM", date:"2026-12-15"},
-  {no:22, col:"warm", name:"미니 온풍기",           line:"발밑부터 바로 따뜻하게",        img:"img/mini-heater.jpg",      url:"https://link.coupang.com/a/juwPWWEXK0", date:"2026-12-15"},
-  {no:23, col:"warm", name:"탄소열선 전기요",        line:"이불 속이 얼음장일 때",         img:"img/electric-blanket.jpg", url:"https://link.coupang.com/a/juwKT81tnw", date:"2026-12-15"},
-  {no:24, col:"fun",  name:"오르골 스노우볼",        line:"흔들면 눈, 켜면 캐럴",          img:"img/snow-globe.jpg", cover:true,       url:"https://link.coupang.com/a/juwK91n6SO", date:"2026-12-15"},
+  {no:29, col:"gift", sub:"먹는 선물", name:"티 선물세트", line:"색깔별로 골라 마시는", img:"img/tea-gift.jpg", url:"https://link.coupang.com/a/jKbmdXFCr6", date:"2026-12-24"},
+  {no:28, col:"gift", sub:"손 관리 세트", name:"핸드워시 2병 세트", line:"그대로 건네기 좋은", img:"img/handwash-set.jpg", url:"https://link.coupang.com/a/jKbls66cHQ", date:"2026-12-24"},
+  {no:27, col:"gift", sub:"먹는 선물", name:"곱창김 4캔 세트", line:"어른들 선물에 무난한", img:"img/gim-gift.jpg", url:"https://link.coupang.com/a/jKbkGMKvEO", date:"2026-12-24"},
+  {no:25, col:"gift", sub:"손 관리 세트", name:"핸드크림 6종 세트", line:"작은 새해 선물로", img:"img/handcream-set.jpg", url:"https://link.coupang.com/a/jKbijGsT7Y", date:"2026-12-24"},
+  {no:1,  col:"home", sub:"청소·틈새", name:"투명 틈새막이",       line:"소파·침대 밑을 깔끔하게",     img:"img/gap-cover.jpg",        url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22"},
+  {no:2,  col:"fun", sub:"건강",   name:"루노비전",            line:"화면 오래 보는 날의 습관",     img:"img/lunovision.jpg",       url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23"},
+  {no:3,  col:"home", sub:"청소·틈새",   name:"원터치 밀대",          line:"쓰던 걸레를 그대로",          img:"img/mop.jpg",              url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26"},
+  {no:4,  col:"home", sub:"현관·욕실", name:"릴와이어 수건걸이",     line:"당기면 나오고, 놓으면 감기는", img:"img/reel-towel.jpg",       url:"https://link.coupang.com/a/ip5pb9MWJg", date:"2026-11-05"},
+  {no:5,  col:"home", sub:"옷·신발 관리",   name:"충전식 보풀제거기",     line:"아끼던 니트를 다시",          img:"img/lint-remover.jpg",     url:"https://link.coupang.com/a/iwY2jRNDc4", date:"2026-11-09"},
+  {no:6,  col:"home", sub:"옷·신발 관리",   name:"핸디 스팀다리미",       line:"옷걸이에 건 채로 반듯하게",    img:"img/steam-iron.jpg",       url:"https://link.coupang.com/a/iBJisok2we", date:"2026-11-12"},
+  {no:7,  col:"home", sub:"옷·신발 관리", name:"신발건조기",           line:"젖은 운동화를 하룻밤에",       img:"img/shoe-dryer.jpg",       url:"https://link.coupang.com/a/iPNPQdqnkW", date:"2026-11-20"},
+  {no:8,  col:"fun", sub:"놀이·홈바",  name:"위스키 전용잔 2P",      line:"집에서도 바처럼",             img:"img/whisky-glass.jpg",     url:"https://link.coupang.com/a/iL4kCiSUi4", date:"2026-11-21"},
+  {no:9,  col:"fashion", sub:"시계·목걸이",  name:"데일리 목걸이",         line:"변색 걱정 없는 반짝임",        img:"img/necklace.jpg", cover:true,         url:"https://link.coupang.com/a/iUJyL4ruW4", date:"2026-11-24"},
+  {no:10, col:"home", sub:"현관·욕실", name:"무선 센서등",           line:"어두운 현관을 알아서",         img:"img/sensor-light.jpg", cover:true,     url:"https://link.coupang.com/a/iXGzL5jm9I", date:"2026-11-25"},
+  {no:11, col:"warm", sub:"난방", name:"접이식 파티션 히터",     line:"내 자리만 따뜻하게",          img:"img/partition-heater.jpg", url:"https://link.coupang.com/a/iXGB3zuUVw", date:"2026-11-25"},
+  {no:12, col:"fashion", sub:"가방",  name:"하드 캐리어",           line:"트렁크처럼 단단하게",          img:"img/carrier.jpg",          url:"https://link.coupang.com/a/i52q08UQgu", date:"2026-11-30"},
+  {no:13, col:"fashion", sub:"머플러·벨트",  name:"가죽 벨트",             line:"어디에나 어울리는 기본",        img:"img/gucci-belt.jpg",       url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01"},
+  {no:14, col:"fashion", sub:"가방",  name:"레더 토트백",           line:"각 잡힌 가죽, 가벼운 가격",     img:"img/tote.jpg",             url:"https://link.coupang.com/a/i8OmdaqL7c", date:"2026-12-02"},
+  {no:15, col:"fashion", sub:"시계·목걸이",  name:"클래식 메탈 시계",       line:"큼직한 숫자, 군더더기 없이",    img:"img/watch.jpg",            url:"https://link.coupang.com/a/i9wJ9y1YUC", date:"2026-12-02"},
+  {no:16, col:"fashion", sub:"머플러·벨트",  name:"캐시미어 머플러",       line:"리본 상자째 오는 겨울 선물",    img:"img/muffler.jpg", cover:true,          url:"https://link.coupang.com/a/jctHFsUen6", date:"2026-12-04"},
+  {no:17, col:"warm", sub:"포근한 소품", name:"무드등 가습기",         line:"건조한 아침, 머리맡에 하나",    img:"img/humidifier.jpg",       url:"https://link.coupang.com/a/jmgYm1LKIm", date:"2026-12-12"},
+  {no:18, col:"warm", sub:"포근한 소품", name:"밍크 극세사 담요",       line:"소파에 두면 손이 먼저 가는",    img:"img/blanket.jpg",          url:"https://link.coupang.com/a/jmgYyEU2Qm", date:"2026-12-12"},
+  {no:19, col:"warm", sub:"포근한 소품",  name:"보온 머그 텀블러",       line:"커피가 오래 따뜻하게",         img:"img/tumbler.jpg",          url:"https://link.coupang.com/a/jmgYJx2BxI", date:"2026-12-12"},
+  {no:20, col:"fun", sub:"연말 장식", name:"미니트리 풀세트",        line:"트리 하나로 크리스마스",        img:"img/mini-tree.jpg",        url:"https://link.coupang.com/a/juwMORRaP6", date:"2026-12-15"},
+  {no:21, col:"fun", sub:"놀이·홈바", name:"할리갈리 보드게임",      line:"연말 모임, 폰 대신 종소리",     img:"img/halli-galli.jpg",      url:"https://link.coupang.com/a/juwIk4YJrM", date:"2026-12-15"},
+  {no:22, col:"warm", sub:"난방", name:"미니 온풍기",           line:"발밑부터 바로 따뜻하게",        img:"img/mini-heater.jpg",      url:"https://link.coupang.com/a/juwPWWEXK0", date:"2026-12-15"},
+  {no:23, col:"warm", sub:"난방", name:"탄소열선 전기요",        line:"이불 속이 얼음장일 때",         img:"img/electric-blanket.jpg", url:"https://link.coupang.com/a/juwKT81tnw", date:"2026-12-15"},
+  {no:24, col:"fun", sub:"연말 장식",  name:"오르골 스노우볼",        line:"흔들면 눈, 켜면 캐럴",          img:"img/snow-globe.jpg", cover:true,       url:"https://link.coupang.com/a/juwK91n6SO", date:"2026-12-15"},
 ];
 
 const tabsEl = document.getElementById('tabs');
@@ -147,11 +149,9 @@ const pad = n => String(n).padStart(2, '0');
 
 function render(){
   main.innerHTML = COLLECTIONS.filter(c => current === 'all' || current === c.key).map(c => {
-    const items = PRODUCTS.filter(p => p.col === c.key).sort((a, b) => b.no - a.no);
-    if (!items.length) return '';
-    return `<section class="col">
-      <div class="col-head"><h2 class="col-name">${c.name}</h2><span class="col-desc">${esc(c.ko)}</span></div>
-      <div class="grid">${items.map(p => `
+    const all = PRODUCTS.filter(p => p.col === c.key).sort((a, b) => b.no - a.no);
+    if (!all.length) return '';
+    const card = p => `
         <a class="item" href="${p.url}" target="_blank" rel="sponsored noopener">
           <div class="ph${p.cover ? ' cover' : ''}">
             <span class="no">No.${pad(p.no)}</span>${isNew(p.date) ? '<span class="new">NEW</span>' : ''}
@@ -162,7 +162,14 @@ function render(){
             <div class="line">${esc(p.line)}</div>
             <span class="buy">SHOP NOW</span>
           </div>
-        </a>`).join('')}</div>
+        </a>`;
+    /* sub 이름이 목록에 없는 상품도 빠지지 않게 맨 끝 '그 밖에'로 */
+    const groups = c.subs.map(s => [s, all.filter(p => p.sub === s)]);
+    groups.push(['그 밖에', all.filter(p => !c.subs.includes(p.sub))]);
+    return `<section class="col">
+      <div class="col-head"><h2 class="col-name">${c.name}</h2><span class="col-desc">${esc(c.ko)}</span></div>
+      ${groups.filter(g => g[1].length).map(([s, items]) => `<h3 class="sub">${esc(s)}</h3>
+      <div class="grid">${items.map(card).join('')}</div>`).join('')}
     </section>`;
   }).join('');
 }
