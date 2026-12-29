@@ -104,7 +104,7 @@
 <script>
 /* ───────── 컬렉션 (보이는 순서) ───────── */
 const COLLECTIONS = [
-  {key:"gift", name:"새해 선물", ko:"부담 없이 건네기 좋은 3만 원 이하", subs:["따뜻한 선물", "먹는 선물", "손 관리 세트"]},
+  {key:"gift", name:"새해 선물", ko:"부담 없이 건네기 좋은 3만 원 이하", subs:["따뜻한 선물", "향기·분위기", "먹는 선물", "손·바디 세트"]},
   {key:"warm", name:"겨울", ko:"몸도 방도 따뜻하게", subs:["난방", "포근한 소품"]},
   {key:"home", name:"살림", ko:"집안일이 줄어드는 것", subs:["옷·신발 관리", "청소·틈새", "현관·욕실"]},
   {key:"car", name:"자동차", ko:"내 차 오래 타는 관리", subs:["연료·엔진 관리"]},
@@ -115,11 +115,16 @@ const COLLECTIONS = [
 /* ───────── 상품: no 는 영상·릴스에서 부르는 번호 (새 상품은 다음 번호, 바꾸지 않기) ─────────
    date 가 최근 14일 안이면 NEW 표시 */
 const PRODUCTS = [
+  {no:36, col:"gift", sub:"향기·분위기", name:"캔들워머 세트", line:"불 안 붙이고 은은하게", band:"2만 원대", img:"img/candle-warmer.jpg", cover:true, ink:true, url:"https://link.coupang.com/a/jSckfKkKtg", date:"2026-12-29"},
+  {no:35, col:"gift", sub:"손·바디 세트", name:"더바디샵 모링가 세트", line:"상자째 드리는 샤워젤과 핸드밤", band:"2만 원대", img:"img/bodyshop-set.jpg", cover:true, ink:true, url:"https://link.coupang.com/a/jSch4mFp6W", date:"2026-12-29"},
+  {no:34, col:"gift", sub:"먹는 선물", name:"호박찹쌀약과 20개입", line:"쇼핑백까지 있는 설 선물", band:"만 원대", img:"img/yakgwa-set.jpg", cover:true, ink:true, url:"https://link.coupang.com/a/jScbNbOOHY", date:"2026-12-29"},
+  {no:33, col:"gift", sub:"향기·분위기", name:"디퓨저 3개 세트", line:"현관부터 달라지는 향", band:"2만 원대", img:"img/diffuser-set.jpg", cover:true, ink:true, url:"https://link.coupang.com/a/jScgqFdA60", date:"2026-12-29"},
+  {no:32, col:"gift", sub:"따뜻한 선물", name:"닥스 타월 세트", line:"쇼핑백째 건네는 도톰한 타월", band:"2만 원대", img:"img/daks-towel.jpg", cover:true, ink:true, url:"https://link.coupang.com/a/jSceoeUlhs", date:"2026-12-29"},
   {no:31, col:"car", sub:"연료·엔진 관리", name:"불스원샷 70000 2개", line:"내 차 연료 계통 관리", img:"img/fuel-additive.jpg", url:"https://link.coupang.com/a/jRYBfFduBU", date:"2026-12-29"},
   {no:29, col:"gift", sub:"먹는 선물", name:"티 선물세트", line:"색깔별로 골라 마시는", band:"2만 원대", img:"img/tea-gift.jpg", url:"https://link.coupang.com/a/jKbmdXFCr6", date:"2026-12-24"},
-  {no:28, col:"gift", sub:"손 관리 세트", name:"핸드워시 2병 세트", line:"그대로 건네기 좋은", band:"만 원 이하", img:"img/handwash-set.jpg", url:"https://link.coupang.com/a/jKbls66cHQ", date:"2026-12-24"},
+  {no:28, col:"gift", sub:"손·바디 세트", name:"핸드워시 2병 세트", line:"그대로 건네기 좋은", band:"만 원 이하", img:"img/handwash-set.jpg", url:"https://link.coupang.com/a/jKbls66cHQ", date:"2026-12-24"},
   {no:27, col:"gift", sub:"먹는 선물", name:"곱창김 4캔 세트", line:"어른들 선물에 무난한", band:"2만 원 안팎", img:"img/gim-gift.jpg", url:"https://link.coupang.com/a/jKbkGMKvEO", date:"2026-12-24"},
-  {no:25, col:"gift", sub:"손 관리 세트", name:"핸드크림 6종 세트", line:"작은 새해 선물로", band:"만 원대", img:"img/handcream-set.jpg", url:"https://link.coupang.com/a/jKbijGsT7Y", date:"2026-12-24"},
+  {no:25, col:"gift", sub:"손·바디 세트", name:"핸드크림 6종 세트", line:"작은 새해 선물로", band:"만 원대", img:"img/handcream-set.jpg", url:"https://link.coupang.com/a/jKbijGsT7Y", date:"2026-12-24"},
   {no:1,  col:"home", sub:"청소·틈새", name:"투명 틈새막이",       line:"소파·침대 밑을 깔끔하게",     img:"img/gap-cover.jpg",        url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22"},
   {no:2,  col:"fun", sub:"건강",   name:"루노비전",            line:"화면 오래 보는 날의 습관",     img:"img/lunovision.jpg",       url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23"},
   {no:3,  col:"home", sub:"청소·틈새",   name:"원터치 밀대",          line:"쓰던 걸레를 그대로",          img:"img/mop.jpg",              url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26"},
