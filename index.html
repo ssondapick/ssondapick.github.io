@@ -64,6 +64,14 @@
 
   footer{margin:56px 0 0;padding:28px 0 44px;border-top:1px solid var(--line);text-align:center;font-size:11px;color:var(--sub);line-height:1.8}
   footer .mark{font-size:16px;color:var(--ink);margin-bottom:10px}
+.find{display:flex;gap:8px;justify-content:center;max-width:340px;margin:18px auto 0}
+.find input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--ink);background:#fff;color:#222;border-radius:0}
+.find button{font:inherit;font-size:15px;padding:11px 18px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.find-msg{min-height:1.4em;margin:6px 0 0;font-size:13px;text-align:center}
+.top-links{margin:4px 0 0;font-size:13px;text-align:center}.top-links a{color:var(--ink)}
+.ad-note{margin:8px 0 0;font-size:12px;opacity:.75;text-align:center}
+.band{margin-top:4px;font-size:14px;font-weight:700;color:#8a5520}
+.item.hit{outline:3px solid #8a5520;outline-offset:6px;scroll-margin-top:90px}
 </style>
 </head>
 <body>
@@ -73,6 +81,10 @@
     <div class="mark-sub">SELECT · 쏜다</div>
     <p class="motto">돈 아깝지 않은 것만</p>
     <p class="motto-sub">후기까지 따져 보고 고른 물건들</p>
+    <form class="find" id="find"><input id="findNo" type="text" inputmode="numeric" maxlength="5" placeholder="영상에서 본 번호 (예: 16)" aria-label="상품 번호"><button type="submit">찾기</button></form>
+    <p class="find-msg" id="findMsg" role="status"></p>
+    <p class="top-links"><a href="https://www.youtube.com/@ssondapick" target="_blank" rel="noopener">유튜브 보기</a> · <a href="https://www.instagram.com/ssonda_pick/" target="_blank" rel="noopener">인스타그램 보기</a></p>
+    <p class="ad-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </div>
 </header>
 
@@ -92,11 +104,11 @@
 <script>
 /* ───────── 컬렉션 (보이는 순서) ───────── */
 const COLLECTIONS = [
-  {key:"gift", name:"선물", ko:"부담 없이 건네기 좋은 세트", subs:["먹는 선물", "손 관리 세트"]},
+  {key:"gift", name:"새해 선물", ko:"부담 없이 건네기 좋은 3만 원 이하", subs:["따뜻한 선물", "먹는 선물", "손 관리 세트"]},
   {key:"warm", name:"겨울", ko:"몸도 방도 따뜻하게", subs:["난방", "포근한 소품"]},
   {key:"home", name:"살림", ko:"집안일이 줄어드는 것", subs:["옷·신발 관리", "청소·틈새", "현관·욕실"]},
   {key:"car", name:"자동차", ko:"내 차 오래 타는 관리", subs:["연료·엔진 관리"]},
-  {key:"fashion", name:"패션", ko:"명품 대신, 이걸로", subs:["가방", "시계·목걸이", "머플러·벨트"]},
+  {key:"fashion", name:"패션", ko:"명품 대신, 이걸로", subs:["가방", "시계·목걸이", "벨트"]},
   {key:"fun", name:"집콕", ko:"집에서 보내는 시간", subs:["연말 장식", "놀이·홈바", "건강"]},
 ];
 
@@ -104,10 +116,10 @@ const COLLECTIONS = [
    date 가 최근 14일 안이면 NEW 표시 */
 const PRODUCTS = [
   {no:31, col:"car", sub:"연료·엔진 관리", name:"불스원샷 70000 2개", line:"내 차 연료 계통 관리", img:"img/fuel-additive.jpg", url:"https://link.coupang.com/a/jRYBfFduBU", date:"2026-12-29"},
-  {no:29, col:"gift", sub:"먹는 선물", name:"티 선물세트", line:"색깔별로 골라 마시는", img:"img/tea-gift.jpg", url:"https://link.coupang.com/a/jKbmdXFCr6", date:"2026-12-24"},
-  {no:28, col:"gift", sub:"손 관리 세트", name:"핸드워시 2병 세트", line:"그대로 건네기 좋은", img:"img/handwash-set.jpg", url:"https://link.coupang.com/a/jKbls66cHQ", date:"2026-12-24"},
-  {no:27, col:"gift", sub:"먹는 선물", name:"곱창김 4캔 세트", line:"어른들 선물에 무난한", img:"img/gim-gift.jpg", url:"https://link.coupang.com/a/jKbkGMKvEO", date:"2026-12-24"},
-  {no:25, col:"gift", sub:"손 관리 세트", name:"핸드크림 6종 세트", line:"작은 새해 선물로", img:"img/handcream-set.jpg", url:"https://link.coupang.com/a/jKbijGsT7Y", date:"2026-12-24"},
+  {no:29, col:"gift", sub:"먹는 선물", name:"티 선물세트", line:"색깔별로 골라 마시는", band:"2만 원대", img:"img/tea-gift.jpg", url:"https://link.coupang.com/a/jKbmdXFCr6", date:"2026-12-24"},
+  {no:28, col:"gift", sub:"손 관리 세트", name:"핸드워시 2병 세트", line:"그대로 건네기 좋은", band:"만 원 이하", img:"img/handwash-set.jpg", url:"https://link.coupang.com/a/jKbls66cHQ", date:"2026-12-24"},
+  {no:27, col:"gift", sub:"먹는 선물", name:"곱창김 4캔 세트", line:"어른들 선물에 무난한", band:"2만 원 안팎", img:"img/gim-gift.jpg", url:"https://link.coupang.com/a/jKbkGMKvEO", date:"2026-12-24"},
+  {no:25, col:"gift", sub:"손 관리 세트", name:"핸드크림 6종 세트", line:"작은 새해 선물로", band:"만 원대", img:"img/handcream-set.jpg", url:"https://link.coupang.com/a/jKbijGsT7Y", date:"2026-12-24"},
   {no:1,  col:"home", sub:"청소·틈새", name:"투명 틈새막이",       line:"소파·침대 밑을 깔끔하게",     img:"img/gap-cover.jpg",        url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22"},
   {no:2,  col:"fun", sub:"건강",   name:"루노비전",            line:"화면 오래 보는 날의 습관",     img:"img/lunovision.jpg",       url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23"},
   {no:3,  col:"home", sub:"청소·틈새",   name:"원터치 밀대",          line:"쓰던 걸레를 그대로",          img:"img/mop.jpg",              url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26"},
@@ -120,10 +132,10 @@ const PRODUCTS = [
   {no:10, col:"home", sub:"현관·욕실", name:"무선 센서등",           line:"어두운 현관을 알아서",         img:"img/sensor-light.jpg", cover:true,     url:"https://link.coupang.com/a/iXGzL5jm9I", date:"2026-11-25"},
   {no:11, col:"warm", sub:"난방", name:"접이식 파티션 히터",     line:"내 자리만 따뜻하게",          img:"img/partition-heater.jpg", url:"https://link.coupang.com/a/iXGB3zuUVw", date:"2026-11-25"},
   {no:12, col:"fashion", sub:"가방",  name:"하드 캐리어",           line:"트렁크처럼 단단하게",          img:"img/carrier.jpg",          url:"https://link.coupang.com/a/i52q08UQgu", date:"2026-11-30"},
-  {no:13, col:"fashion", sub:"머플러·벨트",  name:"가죽 벨트",             line:"어디에나 어울리는 기본",        img:"img/gucci-belt.jpg",       url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01"},
+  {no:13, col:"fashion", sub:"벨트",  name:"가죽 벨트",             line:"어디에나 어울리는 기본",        img:"img/gucci-belt.jpg",       url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01"},
   {no:14, col:"fashion", sub:"가방",  name:"레더 토트백",           line:"각 잡힌 가죽, 가벼운 가격",     img:"img/tote.jpg",             url:"https://link.coupang.com/a/i8OmdaqL7c", date:"2026-12-02"},
   {no:15, col:"fashion", sub:"시계·목걸이",  name:"클래식 메탈 시계",       line:"큼직한 숫자, 군더더기 없이",    img:"img/watch.jpg",            url:"https://link.coupang.com/a/i9wJ9y1YUC", date:"2026-12-02"},
-  {no:16, col:"fashion", sub:"머플러·벨트",  name:"머플러",       line:"리본 상자째 드리는 새해 선물",    img:"img/muffler-gift.jpg", cover:true, ink:true,          url:"https://link.coupang.com/a/jctHFsUen6", date:"2026-12-04"},
+  {no:16, col:"gift", sub:"따뜻한 선물",  name:"머플러",       line:"리본 상자째 드리는 새해 선물", band:"2만 원대",    img:"img/muffler-gift.jpg", cover:true, ink:true,          url:"https://link.coupang.com/a/jctHFsUen6", date:"2026-12-04"},
   {no:17, col:"warm", sub:"포근한 소품", name:"무드등 가습기",         line:"건조한 아침, 머리맡에 하나",    img:"img/humidifier.jpg",       url:"https://link.coupang.com/a/jmgYm1LKIm", date:"2026-12-12"},
   {no:18, col:"warm", sub:"포근한 소품", name:"밍크 극세사 담요",       line:"소파에 두면 손이 먼저 가는",    img:"img/blanket.jpg",          url:"https://link.coupang.com/a/jmgYyEU2Qm", date:"2026-12-12"},
   {no:19, col:"warm", sub:"포근한 소품",  name:"보온 머그 텀블러",       line:"커피가 오래 따뜻하게",         img:"img/tumbler.jpg",          url:"https://link.coupang.com/a/jmgYJx2BxI", date:"2026-12-12"},
@@ -155,15 +167,15 @@ function render(){
     const all = PRODUCTS.filter(p => p.col === c.key).sort((a, b) => b.no - a.no);
     if (!all.length) return '';
     const card = p => `
-        <a class="item" href="${p.url}" target="_blank" rel="sponsored noopener">
+        <a class="item" id="no${p.no}" href="${p.url}" target="_blank" rel="sponsored noopener">
           <div class="ph${p.cover ? ' cover' : ''}${p.ink ? ' ink' : ''}">
             <span class="no">No.${pad(p.no)}</span>${isNew(p.date) ? '<span class="new">NEW</span>' : ''}
             <img src="${p.img}" alt="${esc(p.name)}" loading="lazy">
           </div>
           <div class="meta">
             <div class="name">${esc(p.name)}</div>
-            <div class="line">${esc(p.line)}</div>
-            <span class="buy">SHOP NOW</span>
+            <div class="line">${esc(p.line)}</div>${p.band ? `<div class="band">${esc(p.band)}</div>` : ''}
+            <span class="buy">쿠팡에서 보기</span>
           </div>
         </a>`;
     /* sub 이름이 목록에 없는 상품도 빠지지 않게 맨 끝 '그 밖에'로 */
@@ -177,6 +189,18 @@ function render(){
   }).join('');
 }
 render();
+
+/* 번호로 찾기: 전체 목록으로 돌아가 그 상품까지 내려가고 테두리로 표시 (주소 끝에 #no16 도 됨) */
+function goNo(v){
+  const n = parseInt(String(v).replace(/\D/g, ''), 10), msg = document.getElementById('findMsg');
+  if (!n) { msg.textContent = '번호를 숫자로 적어 주세요.'; return; }
+  if (!PRODUCTS.some(p => p.no === n)) { msg.textContent = 'NO.' + n + ' 상품은 아직 없어요.'; return; }
+  current = 'all'; [...tabsEl.children].forEach((x, i) => x.setAttribute('aria-pressed', i === 0)); render();
+  const el = document.getElementById('no' + n); el.classList.add('hit'); el.scrollIntoView({block:'center'});
+  msg.textContent = '';
+}
+document.getElementById('find').onsubmit = e => { e.preventDefault(); document.getElementById('findNo').blur(); goNo(document.getElementById('findNo').value); };
+if (/^#no\d+$/.test(location.hash)) goNo(location.hash);
 </script>
 </body>
 </html>
